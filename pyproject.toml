@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyblp-fast"
+version = "1.3.0+fast.1"
+description = "A performance-focused fork of pyBLP 1.3.0 for differentiated-product demand and supply estimation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE.txt"}
+authors = [{name = "Mirlind Mustafa"}]
+keywords = ["econometrics", "industrial organization", "BLP", "demand estimation", "GMM"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.23",
+  "scipy>=1.9",
+  "sympy>=1.10",
+  "patsy>=0.5",
+  "pyhdfe>=0.2",
+  "threadpoolctl>=3.1",
+]
+
+[project.optional-dependencies]
+examples = ["pandas>=1.5"]
+test = ["pytest>=7"]
+pathos = ["pathos>=0.3"]
+
+[project.urls]
+Repository = "https://github.com/mmecon/pyblp_fast"
+Issues = "https://github.com/mmecon/pyblp_fast/issues"
+Upstream = "https://github.com/jeffgortmaker/pyblp"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pyblp", "pyblp.*"]
+exclude = ["stock*", "tests*", "benchmarks*"]
+
+[tool.setuptools.package-data]
+"pyblp.data" = ["*.csv"]

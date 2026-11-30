@@ -1,0 +1,8 @@
+include LICENSE.txt NOTICE CITATION.cff README.md
+include rust/kernels.rs
+recursive-include pyblp/data *.csv
+recursive-include tests *.py
+recursive-include benchmarks *.py
+recursive-include validation *.json
+recursive-include docs *.md
+recursive-include stock/pyblp *.py *.csv

@@ -1,0 +1,17 @@
+pyblp_fast is an independently maintained performance fork of pyBLP 1.3.0.
+
+Original pyBLP: copyright 2021 Jeff Gortmaker and Christopher Conlon.
+Upstream project: https://github.com/jeffgortmaker/pyblp
+Original modifications in this fork: copyright 2026 Mirlind Mustafa.
+
+The upstream MIT copyright and permission notice are retained in LICENSE.txt.
+The MIT license applies to this release, including Mirlind Mustafa's original
+modifications. The bundled stock/ directory retains unmodified baseline Python
+source and example data for numerical comparisons; it is not installed as part
+of the pyblp-fast distribution.
+
+This fork is not an official pyBLP release. It shares the pyblp import namespace
+and should be installed in an isolated environment. The example data are the
+Nevo, BLP, and Petrin datasets redistributed with the upstream package; their
+provenance is described in pyblp/data/__init__.py. Please cite the relevant
+research and original data sources in substantive applications.

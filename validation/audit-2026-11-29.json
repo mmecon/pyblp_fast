@@ -1,0 +1,76 @@
+{
+  "package": "pyblp_fast",
+  "upstream_version": "1.3.0",
+  "audit_date": "2026-11-29",
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "platform": "macOS arm64",
+    "blas": "OpenBLAS 0.3.33",
+    "blas_threads_per_process": 1,
+    "rust_enabled": false
+  },
+  "equivalence": {
+    "classic": {
+      "models": 9,
+      "parameter_vectors_per_model": 2,
+      "output_arrays": 162,
+      "nan_pattern_mismatches": [],
+      "maximum_stock_scaled_difference": {
+        "objective": 6.8256540663831375e-15,
+        "gradient": 4.525960411435034e-11,
+        "delta": 5.347402628884164e-16,
+        "covariances": 1.7691422375575828e-09,
+        "micro": 1.7067383555665661e-15,
+        "elasticities": 6.2096075256922286e-15,
+        "surpluses": 6.33870454068119e-16,
+        "diversions": 1.0056107445222542e-15,
+        "prices": 5.365845853841362e-16
+      }
+    },
+    "pseudo": {
+      "models": 9,
+      "parameter_vectors_per_model": 2,
+      "output_arrays": 162,
+      "nan_pattern_mismatches": [],
+      "maximum_stock_scaled_difference": {
+        "objective": 8.26913292764372e-15,
+        "gradient": 4.39770559628779e-11,
+        "delta": 5.347402628884164e-16,
+        "covariances": 4.9240245503434325e-09,
+        "micro": 1.7067383555665661e-15,
+        "elasticities": 6.2096075256922286e-15,
+        "surpluses": 6.33870454068119e-16,
+        "diversions": 1.0056107445222542e-15,
+        "prices": 5.365845853841362e-16
+      }
+    }
+  },
+  "focused_tangent_checks": {
+    "invocations": 9,
+    "passed": 9,
+    "method": "Direct invocation of existing test_tangents.py numeric checks without pytest collection; NumPy backend only"
+  },
+  "caveats": [
+    "Timings are single-run fixed-parameter objective+gradient measurements, not full estimation timings or a general speed guarantee.",
+    "Optional Rust kernels were not executed because no Rust compiler/library was available.",
+    "Pytest full suite was not re-run because pytest is not installed in the research environment."
+  ],
+  "petrin_fixed_parameter_benchmark": {
+    "workload": "13 markets, about 185 products and 1000 agents per market, supply side and 10 micro moments; one-step fixed-parameter objective+gradient, no finite-difference Hessian",
+    "repeats": 1,
+    "stock_seconds": 15.0327441659756,
+    "fast_seconds": 1.10253154207021,
+    "ratio": 13.634752016027406,
+    "objective_max_abs_diff": 4.872049430559855e-10,
+    "gradient_max_abs_diff": 1.0335150975038232e-06,
+    "delta_max_abs_diff": 9.947598300641403e-14
+  },
+  "tested_python_source_tree_sha256": "e08ea5ffe598e1c7be1af46944ab820ec0bb4f2fd775943e36e9db1a104637a5",
+  "packaged_pytest_check": {
+    "command": "pytest tests/test_tangents.py -q",
+    "status": "passed",
+    "scope": "All cases in the packaged focused derivative test file, NumPy backend; not the full upstream PyBLP suite"
+  }
+}
